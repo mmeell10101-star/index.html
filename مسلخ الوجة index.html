@@ -1,0 +1,1904 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مسلخ الوجه</title>
+  <style>
+    /* =====================================================================
+       1. Theme Tokens & Clean Centered Typography (Diacritic-Free Arabic)
+       ===================================================================== */
+    :root {
+      --bg-base: #070709;
+      --bg-card: #0c0e14;
+      --bg-card-deep: #08090d;
+      --ink-primary: #f3f0ea;
+      --ink-muted: #98a2b3;
+      --accent-tear: #7dd3fc;
+      --accent-tear-soft: #bae6fd;
+      --accent-vessel: #e11d48;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-tear: rgba(125, 211, 252, 0.25);
+      --border-vessel: rgba(225, 29, 72, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      overflow-x: hidden;
+      touch-action: pan-y;
+    }
+
+    /* =====================================================================
+       2. Orderly Centered Narrative Column
+       ===================================================================== */
+    .narrative-wrap {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1rem 1rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .narrative-wrap.is-hidden {
+      display: none !important;
+    }
+
+    .top-bar {
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.96), rgba(9, 11, 16, 0.98));
+      border: 1px solid var(--border-tear);
+      border-radius: 16px;
+      padding: 1rem 1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.7rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .progress-rail {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-tear), var(--accent-vessel));
+      transition: width 0.18s ease-out;
+    }
+
+    .step-card {
+      background: linear-gradient(180deg, var(--bg-card), var(--bg-card-deep));
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.1rem 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.18rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: var(--accent-tear);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .narrative-text {
+      margin: 0;
+      max-width: 56ch;
+      font-size: clamp(0.95rem, 2.35vw, 1.06rem);
+      font-weight: 400;
+      line-height: 1.88;
+      letter-spacing: 0;
+      color: var(--ink-primary);
+      text-align: center;
+    }
+
+    .narrative-emphasis {
+      margin: 0;
+      max-width: 52ch;
+      font-size: clamp(0.96rem, 2.35vw, 1.06rem);
+      font-weight: 600;
+      line-height: 1.85;
+      letter-spacing: 0;
+      color: var(--accent-tear-soft);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       3. Inline Interactive Visual Modules
+       ===================================================================== */
+    .inline-visual {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 45%, #121722 0%, #070709 92%);
+      border: 1px solid var(--border-tear);
+      overflow: hidden;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.85);
+    }
+
+    .inline-visual.alert-tone {
+      border-color: var(--border-vessel);
+    }
+
+    .inline-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(125, 211, 252, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(125, 211, 252, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .inline-visual canvas {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .inline-visual canvas.wipe-surface {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .visual-caption {
+      position: absolute;
+      bottom: 7px;
+      left: 10px;
+      right: 10px;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: rgba(186, 230, 253, 0.74);
+    }
+
+    /* =====================================================================
+       4. Closing Prompt, Choice Buttons & Bottom-Most Tiny Signature
+       ===================================================================== */
+    .closing-card {
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.97), rgba(7, 7, 9, 0.99));
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 1.55rem 1.15rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+    }
+
+    .closing-question {
+      margin: 0;
+      max-width: 52ch;
+      font-size: clamp(0.96rem, 2.35vw, 1.08rem);
+      font-weight: 500;
+      line-height: 1.88;
+      letter-spacing: 0;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .choice-row {
+      width: 100%;
+      max-width: 360px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .choice-btn {
+      min-height: 50px;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    .choice-strange {
+      background: #111622;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .choice-resembles {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.26), rgba(15, 23, 42, 0.96));
+      color: #ffe4e6;
+      border: 1px solid rgba(225, 29, 72, 0.6);
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.2);
+    }
+
+    .bottom-signature {
+      margin: 0.2rem 0 0;
+      font-size: 0.65rem;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      color: rgba(148, 163, 184, 0.48);
+      text-align: center;
+      direction: ltr;
+      user-select: none;
+    }
+
+    /* =====================================================================
+       5. Standalone 100dvh Handheld Mirror Screen
+       ===================================================================== */
+    .mirror-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 35%, #111520 0%, #070709 74%, #020203 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(0.7rem, env(safe-area-inset-top)) 1rem max(0.45rem, env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+
+    .mirror-screen.is-visible {
+      display: flex;
+      animation: mirrorReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes mirrorReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .mirror-toolbar {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      z-index: 10;
+    }
+
+    .mirror-action {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(15, 20, 30, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .mirror-action:active {
+      transform: scale(0.97);
+    }
+
+    .mirror-action.is-hidden {
+      display: none;
+    }
+
+    .mirror-stage {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.1rem 0;
+    }
+
+    .handheld-mirror {
+      position: relative;
+      width: min(82vw, 305px, calc((100dvh - 118px) * 0.533));
+      height: min(calc(82vw * 1.875), 572px, calc(100dvh - 118px));
+      filter: drop-shadow(0 26px 50px rgba(0, 0, 0, 0.95));
+      user-select: none;
+    }
+
+    .mirror-glass-window {
+      position: absolute;
+      top: 4.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78.5%;
+      height: 48.2%;
+      border-radius: 50%;
+      background: #030406;
+      overflow: hidden;
+      z-index: 2;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      box-shadow:
+        inset 0 0 34px rgba(0, 0, 0, 0.98),
+        inset 0 2px 3px rgba(255, 255, 255, 0.24);
+    }
+
+    .mirror-glass-window canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      z-index: 2;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .mirror-frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .mirror-bottom-stack {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      z-index: 10;
+    }
+
+    .mirror-hint {
+      font-size: 0.78rem;
+      color: var(--accent-tear-soft);
+      text-align: center;
+      min-height: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. Narrative Flow: Opening Passage + 8 Sequential Visual Units
+       ===================================================================== -->
+  <main id="narrativeView" class="narrative-wrap">
+    <header class="top-bar">
+      <h1 class="main-title">مسلخ الوجه</h1>
+      <div class="progress-rail" aria-hidden="true">
+        <div id="readingProgress" class="progress-bar"></div>
+      </div>
+    </header>
+
+    <!-- Opening Anatomical Passage -->
+    <section class="step-card" id="sec-opening">
+      <span class="step-badge">المدخل التشريحي</span>
+      <p class="narrative-text">
+        تبدأ الكارثة من الغدة الدمعية، تلك الكتلة الصغيرة المستقرة في الجزء العلوي الخارجي من محجر العين، حيث يصنع الماء الذي سيستخدم لاحقا في غسل سطح لم يعد يحتمل ما يراه. تفرز الغدة سائلها، فينتشر فوق القرنية بطبقة رقيقة، يختلط بالمخاط والدهون في غشاء دمعي بالغ الدقة، كطبقة زجاجية شفافة تمد فوق نافذة تتعرض باستمرار للرشق بالحجارة. تتحرك الجفون لتوزيعه، انقباضا وانبساطا، في إيقاع منتظم لا يختلف كثيرا عن حركة مكبس صناعي يعمل داخل مصنع مهجور؛ كل رمشة محاولة لإبقاء السطح رطبا، وكل انفتاح إعادة تعريضه للضوء.
+      </p>
+      <p class="narrative-emphasis">
+        لكن هذه الليلة لا تنتهي عند حدود الوظيفة البيولوجية.
+      </p>
+      <div class="inline-visual" data-scene="0">
+        <canvas id="canvas0" aria-label="الغدة الدمعية والغشاء الدمعي وحركة الجفن كمكبس"></canvas>
+        <div class="visual-caption">
+          <span>المدخل // الغدة والغشاء والمكبس</span>
+          <span>المس لتحفيز الرمش والإفراز</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Lacrimal Gland & Piston Rhythm -->
+    <section class="step-card" id="sec-01">
+      <span class="step-badge">01 / 08</span>
+      <p class="narrative-text">
+        تبدأ العملية من غدة صغيرة تقع في الزاوية العلوية الخارجية للعين، غدة لا تملك صوتا ولا إرادة، لكنها تعمل بدقة آلة قديمة لا تعرف التعب. تفرز السائل ببطء، قطرة إثر قطرة، ثم يأتي الجفن ليتحرك فوق سطح العين كما يتحرك مكبس معدني داخل أسطوانة مصقولة، يوزع طبقة رقيقة لامعة فوق القرنية، ويعيد تشكيل الغشاء المائي في كل ومضة.
+      </p>
+      <div class="inline-visual" data-scene="1">
+        <canvas id="canvas1" aria-label="الغدة الدمعية وإيقاع المكبس"></canvas>
+        <div class="visual-caption">
+          <span>01 // الغدة والمكبس</span>
+          <span>المس لاختبار الرمش والمكبس</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Erosion Channel -->
+    <section class="step-card" id="sec-02">
+      <span class="step-badge">02 / 08</span>
+      <p class="narrative-text">
+        ومع تراكم السائل وتجاوز حدود الجفن السفلي، تتجمع قطرة أكبر عند الحافة ثم تنزلق نحو الأسفل، متتبعة انحناءة الأنف والوجنة، لتشق على الجلد مسارا رطبا يشبه أثر شفرة باردة تمر فوق سطح حساس، تاركة خطا لامعا يعكس الضوء الخافت دون أن يحدث صوتا.
+      </p>
+      <div class="inline-visual" data-scene="2">
+        <canvas id="canvas2" aria-label="قناة التآكل وانزلاق القطرة"></canvas>
+        <div class="visual-caption">
+          <span>02 // قناة التآكل</span>
+          <span>المس لإسقاط قطرة جديدة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Finger Wiping the Cheek -->
+    <section class="step-card" id="sec-03">
+      <span class="step-badge">03 / 08</span>
+      <p class="narrative-text">
+        هنا تدخل اليد في المشهد، لا كأداة مواساة بل كجزء من طقس متكرر؛ أصابع تقترب ببطء، تضغط بخفة أو تمسح أثر الرطوبة عن الخد، بينما يستمر الجلد في الاحمرار الخفيف نتيجة الاحتكاك، وتواصل الغدة عملها دون توقف وكأن المسح نفسه إشارة لبدء دورة جديدة.
+      </p>
+      <div class="inline-visual alert-tone" data-scene="3">
+        <canvas id="canvas3" class="wipe-surface" aria-label="مسح الخد بالإصبع"></canvas>
+        <div class="visual-caption">
+          <span>03 // مسح الخد</span>
+          <span id="wipeStatus">اسحب بإصبعك لمسح الخد</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Drainage Overflow -->
+    <section class="step-card" id="sec-04">
+      <span class="step-badge">04 / 08</span>
+      <p class="narrative-text">
+        ومع ازدياد وتيرة الإفراز، يصبح الصرف الطبيعي أبطأ من التدفق؛ تتزاحم السوائل عند النقطتين الدمعيتين والقناتين الدمعيتين والكيس الدمعي، ثم تفيض فوق الحافة لتصنع سيلا متصلا يغسل مجرى الخد مرارا، في مشهد يشبه فيضانا صغيرا محصورا داخل إطار ضيق من اللحم والعظم.
+      </p>
+      <div class="inline-visual" data-scene="4">
+        <canvas id="canvas4" aria-label="فيضان الصرف الدمعي"></canvas>
+        <div class="visual-caption">
+          <span>04 // فيضان الصرف</span>
+          <span>المس لرفع وتيرة التدفق</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: Conjunctival Congestion & Corner of the Mouth -->
+    <section class="step-card" id="sec-05">
+      <span class="step-badge">05 / 08</span>
+      <p class="narrative-text">
+        ومع استمرار هذا الفيضان، تتلاصق الرموش في حزم رطبة متقاربة تفقد تفرقها المعتاد، وتبرز الأوعية الدموية الدقيقة في الملتحمة بوضوح أكبر لتبدو كشبكة دقيقة حمراء متفرعة على أرضية شاحبة، بينما يمتد أثر الرطوبة أحيانا ليصل إلى زاوية الفم بطعمه المالح الخفيف، مع احمرار خفيف يظهر حول الأنف وعلى أطراف الجلد.
+      </p>
+      <div class="inline-visual alert-tone" data-scene="5">
+        <canvas id="canvas5" aria-label="احتقان الملتحمة وزاوية الفم"></canvas>
+        <div class="visual-caption">
+          <span>05 // الملتحمة وزاوية الفم</span>
+          <span>المس لزيادة الاحتقان والتسرب</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: Final Drop Between Two Fingers (Natural Side-Angle Hand) -->
+    <section class="step-card" id="sec-06">
+      <span class="step-badge">06 / 08</span>
+      <p class="narrative-text">
+        وفي لحظة ما تتباطأ الحركة، تبقى اليد معلقة قرب الخد أو تتراجع قليلا، وتستقر قطرة أخيرة عند حافة الأصابع أو في ثنية صغيرة بين إصبعين، ساكنة للحظات كأنها عينة أخيرة من تجربة طويلة قبل أن يهدأ الإيقاع.
+      </p>
+      <div class="inline-visual" data-scene="6">
+        <canvas id="canvas6" aria-label="القطرة الأخيرة في ثنية بين إصبعين"></canvas>
+        <div class="visual-caption">
+          <span>06 // القطرة بين الإصبعين</span>
+          <span>المس لإسقاط القطرة في الثنية</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07: Lamp, Clock & Heartbeat Pulse -->
+    <section class="step-card" id="sec-07">
+      <span class="step-badge">07 / 08</span>
+      <p class="narrative-text">
+        ومع حلول السكون، لا تنطفئ الأنوار فجأة ولا تتوقف الساعة عن الدوران، ويستمر القلب في ضخ الدم بإيقاعه الثابت في الخلفية، بينما ينغلق الجفن ببطء تاركا خلفه أثرا واضحا على الجلد، ورموشا متشابكة، وإحساسا ثقيلا يجمع بين البرودة والحرارة الخفيفة.
+      </p>
+      <div class="inline-visual alert-tone" data-scene="7">
+        <canvas id="canvas7" aria-label="المصباح والساعة ونبض القلب"></canvas>
+        <div class="visual-caption">
+          <span>07 // المصباح والساعة والنبض</span>
+          <span>النبض والمصباح والساعة مستمرة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08: Salt Traces in the Palm Lines -->
+    <section class="step-card" id="sec-08">
+      <span class="step-badge">08 / 08</span>
+      <p class="narrative-text">
+        وبعد أن يجف ما تبقى على السطح، تبقى آثار الملح الدقيقة غير المرئية تماما إلا في انعكاس الضوء، وتبقى الرموش على حالها من التشابك، وتبقى تلك القطرة الأخيرة كأنها محفوظة داخل خطوط الكف، في انتظار أن يبدأ كل شيء من جديد متى عاد السبب.
+      </p>
+      <div class="inline-visual" data-scene="8">
+        <canvas id="canvas8" aria-label="آثار الملح في خطوط الكف"></canvas>
+        <div class="visual-caption">
+          <span>08 // الملح وخطوط الكف</span>
+          <span>المس لتفحص الملح وخطوط الكف</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Question, Choice Buttons & Bottom-Most Tiny Signature -->
+    <section id="closingPrompt" class="closing-card">
+      <p class="closing-question">
+        عزيزي القارئ، هل يبدو لك هذا المشهد غريبا؟ أم أنك تعرفه جيدا؟ هل سبق أن انتهى بك الأمر إلى هذا الوجه، وهذه اليد؟ هل يشبهك هذا الحزن؟
+      </p>
+      <div class="choice-row">
+        <button id="btnStrange" type="button" class="choice-btn choice-strange">
+          غريب
+        </button>
+        <button id="btnResembles" type="button" class="choice-btn choice-resembles">
+          يشبهني
+        </button>
+      </div>
+      <p class="bottom-signature">@ll.a.risll</p>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       6. Standalone 100dvh Handheld Mirror View
+       ===================================================================== -->
+  <section id="mirrorView" class="mirror-screen" aria-hidden="true">
+    <div class="mirror-toolbar">
+      <button id="btnBackToText" type="button" class="mirror-action">
+        عودة للنص
+      </button>
+      <button id="btnRemist" type="button" class="mirror-action is-hidden">
+        إعادة البخار
+      </button>
+    </div>
+
+    <div class="mirror-stage">
+      <div class="handheld-mirror" role="img" aria-label="مرآة يد معدنية">
+        <div class="mirror-glass-window">
+          <canvas id="mirrorCanvas" aria-label="سطح زجاج مرآة اليد"></canvas>
+        </div>
+
+        <svg class="mirror-frame-svg" viewBox="0 0 320 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rimMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#cbd5e1" />
+              <stop offset="22%" stop-color="#334155" />
+              <stop offset="44%" stop-color="#f1f5f9" />
+              <stop offset="64%" stop-color="#1e293b" />
+              <stop offset="84%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+
+            <linearGradient id="bevelMetallic" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.72" />
+              <stop offset="36%" stop-color="#475569" stop-opacity="0.9" />
+              <stop offset="72%" stop-color="#cbd5e1" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#090d16" stop-opacity="0.95" />
+            </linearGradient>
+
+            <linearGradient id="handleMetallic" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="22%" stop-color="#64748b" />
+              <stop offset="48%" stop-color="#f1f5f9" />
+              <stop offset="72%" stop-color="#475569" />
+              <stop offset="90%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#090d16" />
+            </linearGradient>
+
+            <mask id="mirrorApertureMask">
+              <rect x="0" y="0" width="320" height="600" fill="white" />
+              <ellipse cx="160" cy="172" rx="124" ry="143" fill="black" />
+            </mask>
+          </defs>
+
+          <g mask="url(#mirrorApertureMask)">
+            <path d="M142,13 Q160,2 178,13 L172,21 L148,21 Z" fill="url(#rimMetallic)" stroke="#e2e8f0" stroke-width="0.8" stroke-opacity="0.5" />
+            <ellipse cx="160" cy="172" rx="143" ry="160" fill="url(#rimMetallic)" />
+            <ellipse cx="160" cy="172" rx="136" ry="153" fill="none" stroke="#f8fafc" stroke-width="0.9" stroke-opacity="0.34" stroke-dasharray="4 4" />
+            <ellipse cx="160" cy="172" rx="130" ry="148" fill="url(#bevelMetallic)" />
+
+            <path d="M124,327 Q160,340 196,327 L187,351 Q160,358 133,351 Z" fill="url(#handleMetallic)" />
+            <rect x="130" y="349" width="60" height="11" rx="5.5" fill="url(#handleMetallic)" stroke="#e2e8f0" stroke-width="0.7" stroke-opacity="0.5" />
+            <rect x="135" y="361" width="50" height="9" rx="4.5" fill="url(#handleMetallic)" stroke="#cbd5e1" stroke-width="0.6" stroke-opacity="0.4" />
+
+            <path
+              d="M139,370
+                 C143,402 145,434 142,472
+                 C139,506 132,534 136,556
+                 C138,568 146,574 149,578
+                 L171,578
+                 C174,574 182,568 184,556
+                 C188,534 181,506 178,472
+                 C175,434 177,402 181,370 Z"
+              fill="url(#handleMetallic)"
+            />
+
+            <path d="M160,384 L160,558" stroke="#090d16" stroke-width="3.6" stroke-linecap="round" stroke-opacity="0.65" />
+            <path d="M161.6,386 L161.6,556" stroke="#f8fafc" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.4" />
+
+            <rect x="142" y="572" width="36" height="7" rx="3.5" fill="url(#handleMetallic)" stroke="#e2e8f0" stroke-width="0.6" stroke-opacity="0.45" />
+            <ellipse cx="160" cy="587" rx="15" ry="11" fill="url(#handleMetallic)" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.45" />
+          </g>
+
+          <ellipse cx="160" cy="172" rx="124.5" ry="143.5" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.42" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="mirror-bottom-stack">
+      <div id="mirrorHint" class="mirror-hint">سطح زجاج المرآة</div>
+      <p class="bottom-signature">@ll.a.risll</p>
+    </div>
+  </section>
+
+  <script>
+    /**
+     * =====================================================================
+     * 1. Self-Contained Web Audio Synthesizer
+     * ===================================================================== */
+    const SoundFX = (() => {
+      let ac = null;
+
+      function context() {
+        if (!ac) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ac = new AudioCtx();
+        }
+        if (ac.state === 'suspended') {
+          ac.resume().catch(() => {});
+        }
+        return ac;
+      }
+
+      function tone(startFreq, endFreq, duration, type, volume) {
+        const ctx = context();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(startFreq, now);
+          if (endFreq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume || 0.02, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      return {
+        unlock() { context(); },
+        blink() { tone(210, 130, 0.055, 'triangle', 0.018); },
+        drop() { tone(480, 790, 0.085, 'sine', 0.025); },
+        wipe() { tone(160, 110, 0.045, 'sine', 0.016); },
+        openMirror() { tone(240, 360, 0.18, 'sine', 0.02); }
+      };
+    })();
+
+    document.addEventListener('pointerdown', () => SoundFX.unlock(), { passive: true });
+
+    /**
+     * =====================================================================
+     * 2. Shared Anatomical Eye & Tear Film Renderer
+     * ===================================================================== */
+    function renderOcularAnatomy(ctx, cx, cy, rx, ry, lidClosure, opts) {
+      const o = Object.assign({
+        gland: false,
+        glandPulse: 0,
+        sheen: 0.65,
+        vessels: 0.25,
+        clumpedLashes: false,
+        tearRim: 0.5,
+        flush: 0.2
+      }, opts || {});
+
+      ctx.save();
+
+      if (o.flush > 0.04) {
+        const halo = ctx.createRadialGradient(cx, cy, rx * 0.3, cx, cy, rx * 1.65);
+        halo.addColorStop(0, `rgba(225, 29, 72, ${0.18 * o.flush})`);
+        halo.addColorStop(0.65, `rgba(190, 18, 60, ${0.1 * o.flush})`);
+        halo.addColorStop(1, 'rgba(225, 29, 72, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx * 1.65, ry * 2.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (o.gland) {
+        const gx = cx + rx * 0.9;
+        const gy = cy - ry * 1.15;
+        const pulseScale = 1 + o.glandPulse * 0.22;
+        ctx.save();
+        ctx.translate(gx, gy);
+        ctx.scale(pulseScale, pulseScale);
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.26)';
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.78)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 14, 8.5, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.6)';
+        ctx.lineWidth = 1;
+        for (let i = -1; i <= 1; i++) {
+          ctx.beginPath();
+          ctx.moveTo(-6, i * 2.8);
+          ctx.lineTo(-21, 9.5 + i * 2.8);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      const openFrac = Math.max(0.03, 1 - lidClosure);
+      const curRy = ry * openFrac;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy - curRy * 1.65, cx + rx, cy);
+      ctx.quadraticCurveTo(cx, cy + curRy * 1.55, cx - rx, cy);
+      ctx.closePath();
+      ctx.clip();
+
+      const sclera = ctx.createRadialGradient(cx, cy, 4, cx, cy, rx);
+      sclera.addColorStop(0, '#e2e8f0');
+      sclera.addColorStop(0.74, '#cbd5e1');
+      sclera.addColorStop(1, `rgba(225, 29, 72, ${0.25 + o.vessels * 0.45})`);
+      ctx.fillStyle = sclera;
+      ctx.fillRect(cx - rx, cy - ry * 2, rx * 2, ry * 4);
+
+      if (o.vessels > 0.05) {
+        ctx.strokeStyle = `rgba(225, 29, 72, ${Math.min(0.95, o.vessels)})`;
+        ctx.lineWidth = 1.1;
+        const anchors = [-0.86, -0.66, -0.45, 0.46, 0.66, 0.86];
+        anchors.forEach((p, idx) => {
+          const sx = cx + rx * p;
+          const sy = cy + (idx % 2 === 0 ? -curRy * 0.45 : curRy * 0.45);
+          const mx = cx + rx * (p * 0.55);
+          const my = cy + (idx % 2 === 0 ? -curRy * 0.14 : curRy * 0.16);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(mx, my, cx + rx * (p * 0.34), cy + (idx - 2.5) * 2.2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.lineTo(mx - p * 8.5, my + (idx % 2 === 0 ? 5.5 : -5.5));
+          ctx.stroke();
+        });
+      }
+
+      const irisR = Math.min(rx * 0.44, ry * 0.92);
+      const iris = ctx.createRadialGradient(cx, cy, irisR * 0.2, cx, cy, irisR);
+      iris.addColorStop(0, '#0f172a');
+      iris.addColorStop(0.55, '#1e293b');
+      iris.addColorStop(0.88, '#334155');
+      iris.addColorStop(1, '#090d16');
+      ctx.fillStyle = iris;
+      ctx.beginPath();
+      ctx.arc(cx, cy, irisR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#020408';
+      ctx.beginPath();
+      ctx.arc(cx, cy, irisR * 0.44, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (o.sheen > 0) {
+        ctx.strokeStyle = `rgba(125, 211, 252, ${o.sheen * 0.35})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, irisR * 1.15, curRy * 0.85, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(186, 230, 253, ${o.sheen * 0.68})`;
+        ctx.beginPath();
+        ctx.ellipse(cx - irisR * 0.3, cy - irisR * 0.28, irisR * 0.24, irisR * 0.13, -0.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+      if (o.tearRim > 0.05) {
+        ctx.strokeStyle = `rgba(186, 230, 253, ${Math.min(0.95, 0.35 + o.tearRim * 0.65)})`;
+        ctx.lineWidth = 1.6 + o.tearRim * 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - rx * 0.85, cy + curRy * 0.15);
+        ctx.quadraticCurveTo(cx, cy + curRy * 1.56, cx + rx * 0.85, cy + curRy * 0.15);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = o.flush > 0.5 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(226, 232, 240, 0.78)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy - curRy * 1.65, cx + rx, cy);
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy + curRy * 1.55, cx + rx, cy);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+      ctx.lineWidth = o.clumpedLashes ? 1.9 : 1.15;
+      const lashSteps = o.clumpedLashes ? 7 : 13;
+      for (let i = 1; i < lashSteps; i++) {
+        const t = i / lashSteps;
+        const lx = cx - rx + t * (rx * 2);
+        const arch = 4 * t * (1 - t);
+        const lyTop = cy - curRy * 1.58 * arch;
+        const spread = (t - 0.5) * 13;
+        ctx.beginPath();
+        ctx.moveTo(lx, lyTop);
+        ctx.lineTo(lx + spread, lyTop - (o.clumpedLashes ? 11 : 9));
+        ctx.stroke();
+
+        if (i % 2 === 0) {
+          const lyBot = cy + curRy * 1.48 * arch;
+          ctx.beginPath();
+          ctx.moveTo(lx, lyBot);
+          ctx.lineTo(lx + spread * 0.7, lyBot + (o.clumpedLashes ? 8 : 6));
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * =====================================================================
+     * 3. Nine Inline Interactive Visual Modules (Opening + 01 through 08)
+     * ===================================================================== */
+    const sceneModules = [];
+
+    function registerScene(canvasId, builder) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const mod = {
+        canvas,
+        ctx,
+        w: 320,
+        h: 220,
+        visible: true,
+        resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          mod.w = rect.width;
+          mod.h = rect.height;
+          canvas.width = Math.floor(rect.width * dpr);
+          canvas.height = Math.floor(rect.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      };
+      builder(mod);
+      sceneModules.push(mod);
+    }
+
+    // Opening Visual: Lacrimal Gland, Corneal Tear Film & Piston Lid
+    registerScene('canvas0', (m) => {
+      let lid = 0.1;
+      let dir = 0;
+      let timer = 0;
+      let glandPulse = 0;
+
+      m.canvas.addEventListener('pointerdown', () => {
+        dir = 1;
+        glandPulse = 1;
+        SoundFX.blink();
+      });
+
+      m.update = (dt) => {
+        timer += dt;
+        glandPulse = Math.max(0, glandPulse - dt * 2.0);
+        if (dir === 1) {
+          lid += dt * 4.8;
+          if (lid >= 0.95) { lid = 0.95; dir = -1; }
+        } else if (dir === -1) {
+          lid -= dt * 3.5;
+          if (lid <= 0.1) { lid = 0.1; dir = 0; }
+        } else if (timer > 2.2) {
+          timer = 0;
+          dir = 1;
+          glandPulse = 0.85;
+        }
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const rx = Math.min(82, w * 0.25);
+
+        const pistonX = cx - rx - 24;
+        const pistonY = cy - 28 + lid * 44;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pistonX, cy - 32);
+        ctx.lineTo(pistonX, cy + 24);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.85)';
+        ctx.fillRect(pistonX - 6, pistonY - 3, 12, 6);
+
+        renderOcularAnatomy(ctx, cx, cy, rx, 24, lid, {
+          gland: true,
+          glandPulse,
+          sheen: 0.82,
+          vessels: 0.2,
+          tearRim: 0.55,
+          flush: 0.16
+        });
+      };
+    });
+
+    // 01: Lacrimal Gland & Piston Rhythm
+    registerScene('canvas1', (m) => {
+      let lid = 0.08;
+      let dir = 0;
+      let timer = 0;
+      let glandPulse = 0;
+
+      m.canvas.addEventListener('pointerdown', () => {
+        dir = 1;
+        glandPulse = 1;
+        SoundFX.blink();
+      });
+
+      m.update = (dt) => {
+        timer += dt;
+        glandPulse = Math.max(0, glandPulse - dt * 2.2);
+        if (dir === 1) {
+          lid += dt * 5.2;
+          if (lid >= 0.96) { lid = 0.96; dir = -1; }
+        } else if (dir === -1) {
+          lid -= dt * 3.8;
+          if (lid <= 0.08) { lid = 0.08; dir = 0; }
+        } else if (timer > 2.5) {
+          timer = 0;
+          dir = 1;
+          glandPulse = 0.85;
+        }
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.48;
+        const cy = h * 0.52;
+
+        const pistonY = cy - 30 + lid * 46;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.34)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, cy - 34);
+        ctx.lineTo(w * 0.14, cy + 26);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.8)';
+        ctx.fillRect(w * 0.14 - 7, pistonY - 3, 14, 6);
+
+        renderOcularAnatomy(ctx, cx, cy, Math.min(80, w * 0.24), 24, lid, {
+          gland: true,
+          glandPulse,
+          sheen: 0.72,
+          vessels: 0.18,
+          tearRim: 0.45,
+          flush: 0.15
+        });
+      };
+    });
+
+    // 02: Erosion Channel
+    registerScene('canvas2', (m) => {
+      let dropPos = 0;
+      let swell = 0.2;
+
+      m.canvas.addEventListener('pointerdown', () => {
+        swell = 1;
+        dropPos = 2;
+        SoundFX.drop();
+      });
+
+      m.update = (dt) => {
+        if (dropPos === 0) {
+          swell += dt * 0.55;
+          if (swell >= 1) dropPos = 1;
+        } else {
+          dropPos += dt * 52;
+          if (dropPos > 122) { dropPos = 0; swell = 0.15; }
+        }
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.52;
+        const cy = h * 0.28;
+        const rx = Math.min(70, w * 0.22);
+
+        renderOcularAnatomy(ctx, cx, cy, rx, 19, 0.16, {
+          sheen: 0.55,
+          vessels: 0.25,
+          tearRim: 0.9,
+          flush: 0.22
+        });
+
+        const startX = cx - rx * 0.45;
+        const startY = cy + 15;
+        const endX = startX - 26;
+        const endY = startY + 122;
+
+        const grad = ctx.createLinearGradient(startX, startY, endX, endY);
+        grad.addColorStop(0, 'rgba(186, 230, 253, 0.85)');
+        grad.addColorStop(0.65, 'rgba(125, 211, 252, 0.48)');
+        grad.addColorStop(1, 'rgba(125, 211, 252, 0.05)');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.quadraticCurveTo(startX - 7, startY + 60, endX, endY);
+        ctx.stroke();
+
+        const t = dropPos / 122;
+        const px = dropPos === 0 ? startX : startX - 26 * t;
+        const py = dropPos === 0 ? startY + swell * 4 : startY + dropPos;
+        const radX = dropPos === 0 ? 2 + swell * 2.1 : 3.1;
+        const radY = dropPos === 0 ? 2.5 + swell * 2.9 : 5.2;
+
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.95)';
+        ctx.beginPath();
+        ctx.ellipse(px, py, radX, radY, 0, 0, Math.PI * 2);
+        ctx.fill();
+      };
+    });
+
+    // 03: Finger Wiping the Cheek
+    registerScene('canvas3', (m) => {
+      const statusEl = document.getElementById('wipeStatus');
+      let flush = 0.25;
+      let wipeCount = 0;
+      let dragging = false;
+      let pointer = null;
+      const droplets = Array.from({ length: 14 }, (_, i) => ({
+        x: 0.32 + (i % 5) * 0.09,
+        y: 0.22 + Math.floor(i / 5) * 0.22,
+        r: 2.5 + (i % 3)
+      }));
+
+      function applyWipe(e) {
+        const rect = m.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        pointer = { x, y };
+        flush = Math.min(1, flush + 0.015);
+
+        droplets.forEach((d) => {
+          if (Math.hypot(d.x * m.w - x, d.y * m.h - y) < 28) {
+            d.y = 0.16 + Math.random() * 0.12;
+            d.x = 0.3 + Math.random() * 0.4;
+            wipeCount += 1;
+          }
+        });
+
+        if (statusEl && wipeCount > 0) {
+          statusEl.textContent = `مرات المسح: ${wipeCount}`;
+        }
+        SoundFX.wipe();
+      }
+
+      m.canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        applyWipe(e);
+      });
+      m.canvas.addEventListener('pointermove', (e) => {
+        if (dragging) applyWipe(e);
+      });
+      window.addEventListener('pointerup', () => { dragging = false; pointer = null; });
+
+      m.update = (dt) => {
+        droplets.forEach((d) => {
+          d.y += dt * 0.095;
+          if (d.y > 0.85) d.y = 0.18;
+        });
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+
+        const glow = ctx.createRadialGradient(w * 0.5, h * 0.5, 16, w * 0.5, h * 0.5, w * 0.42);
+        glow.addColorStop(0, `rgba(225, 29, 72, ${0.16 + flush * 0.38})`);
+        glow.addColorStop(1, 'rgba(225, 29, 72, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = `rgba(244, 63, 94, ${0.15 + flush * 0.4})`;
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 6; i++) {
+          const ly = h * (0.3 + i * 0.08);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.28, ly);
+          ctx.quadraticCurveTo(w * 0.5, ly + (i % 2 === 0 ? 5 : -5), w * 0.72, ly);
+          ctx.stroke();
+        }
+
+        droplets.forEach((d) => {
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.88)';
+          ctx.beginPath();
+          ctx.ellipse(d.x * w, d.y * h, d.r * 0.7, d.r * 1.25, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const fx = pointer ? pointer.x : w * 0.52;
+        const fy = pointer ? pointer.y : h * 0.52;
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.48)';
+        ctx.lineWidth = 1.5;
+        for (let f = -1; f <= 1; f++) {
+          ctx.beginPath();
+          ctx.roundRect(fx + f * 15 - 6, fy - 17, 12, 34, 6);
+          ctx.stroke();
+        }
+      };
+    });
+
+    // 04: Drainage Overflow
+    registerScene('canvas4', (m) => {
+      let surge = 0;
+      const stream = Array.from({ length: 12 }, (_, i) => ({
+        y: (i % 6) * 17
+      }));
+
+      m.canvas.addEventListener('pointerdown', () => {
+        surge = 1;
+        SoundFX.drop();
+      });
+
+      m.update = (dt) => {
+        surge = Math.max(0, surge - dt * 1.2);
+        const speed = 34 + surge * 54;
+        stream.forEach((o) => {
+          o.y += dt * speed;
+          if (o.y > 100) o.y = 0;
+        });
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.56;
+        const cy = h * 0.34;
+        const rx = Math.min(66, w * 0.21);
+
+        renderOcularAnatomy(ctx, cx, cy, rx, 19, 0.14, {
+          sheen: 0.65,
+          vessels: 0.42,
+          tearRim: 1,
+          flush: 0.4
+        });
+
+        const innerX = cx - rx;
+        const sacX = innerX - 26;
+        const sacY = cy + 15;
+
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.82)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(innerX + 8, cy - 5);
+        ctx.lineTo(sacX, sacY - 6);
+        ctx.moveTo(innerX + 8, cy + 5);
+        ctx.lineTo(sacX, sacY + 4);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(sacX, sacY + 8, 8, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        stream.forEach((o, idx) => {
+          const ox = cx - rx * 0.65 + (idx / stream.length) * (rx * 1.3);
+          const oy = cy + 14 + o.y;
+          ctx.fillStyle = `rgba(186, 230, 253, ${0.85 * (1 - o.y / 100)})`;
+          ctx.beginPath();
+          ctx.ellipse(ox, oy, 2.2, 4.1, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      };
+    });
+
+    // 05: Conjunctival Congestion & Corner of the Mouth
+    registerScene('canvas5', (m) => {
+      let congestion = 0.72;
+      let mouthTrickle = 0;
+
+      m.canvas.addEventListener('pointerdown', () => {
+        congestion = Math.min(1, congestion + 0.12);
+        SoundFX.drop();
+      });
+
+      m.update = (dt) => {
+        mouthTrickle += dt * 31;
+        if (mouthTrickle > 90) mouthTrickle = 0;
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.54;
+        const cy = h * 0.3;
+
+        renderOcularAnatomy(ctx, cx, cy, Math.min(70, w * 0.22), 20, 0.15, {
+          sheen: 0.6,
+          vessels: congestion,
+          clumpedLashes: true,
+          tearRim: 0.95,
+          flush: congestion
+        });
+
+        const mx = cx - 32;
+        const my = h * 0.82;
+
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.72)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(mx - 22, my);
+        ctx.quadraticCurveTo(mx, my - 5, mx + 34, my + 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.5)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - 26, cy + 15);
+        ctx.lineTo(mx - 16, my);
+        ctx.stroke();
+
+        const p = mouthTrickle / 90;
+        const tx = (cx - 26) + ((mx - 16) - (cx - 26)) * p;
+        const ty = (cy + 15) + (my - (cy + 15)) * p;
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.92)';
+        ctx.beginPath();
+        ctx.arc(tx, ty, 2.7, 0, Math.PI * 2);
+        ctx.fill();
+      };
+    });
+
+    // 06: Final Drop Between Two Fingers (Natural Side-Angle Hand)
+    registerScene('canvas6', (m) => {
+      let stage = 0;
+      let progress = 0;
+
+      m.canvas.addEventListener('pointerdown', () => {
+        stage = 1;
+        progress = 0;
+        SoundFX.drop();
+      });
+
+      m.update = (dt) => {
+        if (stage === 0) {
+          progress += dt * 0.65;
+          if (progress >= 1) { stage = 1; progress = 0; }
+        } else if (stage === 1) {
+          progress += dt * 1.45;
+          if (progress >= 1) { stage = 2; progress = 0; SoundFX.drop(); }
+        } else {
+          progress += dt * 0.5;
+          if (progress >= 1) { stage = 0; progress = 0; }
+        }
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const rimY = 30;
+        const creaseX = cx + 6;
+        const creaseY = h - 43;
+
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.62)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx - 54, rimY - 4);
+        ctx.quadraticCurveTo(creaseX, rimY + 11, cx + 54, rimY - 4);
+        ctx.stroke();
+
+        ctx.save();
+        const handGrad = ctx.createLinearGradient(cx - 72, h - 74, cx + 68, h - 14);
+        handGrad.addColorStop(0, 'rgba(30, 38, 52, 0.94)');
+        handGrad.addColorStop(0.55, 'rgba(20, 26, 38, 0.96)');
+        handGrad.addColorStop(1, 'rgba(13, 17, 25, 0.97)');
+
+        ctx.fillStyle = handGrad;
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+        ctx.lineWidth = 1.7;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(cx - 78, h - 17);
+        ctx.quadraticCurveTo(cx - 52, h - 52, cx - 22, h - 54);
+        ctx.quadraticCurveTo(cx - 3, h - 60, cx + 23, h - 57);
+        ctx.quadraticCurveTo(cx + 31, h - 56, cx + 31, h - 50);
+        ctx.quadraticCurveTo(cx + 18, h - 46, creaseX + 2, creaseY);
+        ctx.quadraticCurveTo(creaseX + 10, creaseY + 6, cx + 27, h - 43);
+        ctx.quadraticCurveTo(cx + 35, h - 41, cx + 33, h - 35);
+        ctx.quadraticCurveTo(cx + 6, h - 31, cx - 18, h - 30);
+        ctx.quadraticCurveTo(cx - 28, h - 17, cx - 48, h - 14);
+        ctx.quadraticCurveTo(cx - 64, h - 13, cx - 78, h - 17);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.48)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(creaseX, creaseY);
+        ctx.lineTo(creaseX - 10, creaseY + 9);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.95)';
+        ctx.beginPath();
+        if (stage === 0) {
+          ctx.ellipse(creaseX, rimY + 9 + progress * 5.5, 3, 4 + progress * 4.5, 0, 0, Math.PI * 2);
+        } else if (stage === 1) {
+          const dy = rimY + 14.5 + progress * (creaseY - rimY - 15.5);
+          ctx.ellipse(creaseX, dy, 2.8, 5.4, 0, 0, Math.PI * 2);
+        } else {
+          ctx.ellipse(creaseX, creaseY + 1, 4.5 + progress * 1.1, 2.2, 0, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      };
+    });
+
+    // 07: Lamp, Clock & Heartbeat Pulse
+    registerScene('canvas7', (m) => {
+      let elapsed = 0;
+
+      m.update = (dt) => {
+        elapsed += dt;
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+
+        const lx = w * 0.2;
+        const ly = 42;
+        const lampGlow = ctx.createRadialGradient(lx, ly, 2, lx, ly, 42);
+        lampGlow.addColorStop(0, 'rgba(254, 249, 195, 0.75)');
+        lampGlow.addColorStop(1, 'rgba(254, 249, 195, 0)');
+        ctx.fillStyle = lampGlow;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 42, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.5)';
+        ctx.beginPath();
+        ctx.moveTo(lx, 0);
+        ctx.lineTo(lx, ly - 7);
+        ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(lx, ly, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        const cxClk = w * 0.8;
+        const cyClk = 44;
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.72)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(cxClk, cyClk, 21, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const secAngle = elapsed * Math.PI * 2;
+        const minAngle = elapsed * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(cxClk, cyClk);
+        ctx.lineTo(cxClk + Math.cos(minAngle) * 11.5, cyClk + Math.sin(minAngle) * 11.5);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#7dd3fc';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(cxClk, cyClk);
+        ctx.lineTo(cxClk + Math.cos(secAngle) * 16.5, cyClk + Math.sin(secAngle) * 16.5);
+        ctx.stroke();
+
+        const lidClosure = Math.min(0.94, 0.35 + (Math.sin(elapsed * 0.7) + 1) * 0.295);
+        renderOcularAnatomy(ctx, w * 0.5, h * 0.36, 45, 14.5, lidClosure, {
+          sheen: 0.25,
+          vessels: 0.45,
+          clumpedLashes: true,
+          tearRim: 0.2,
+          flush: 0.45
+        });
+
+        const ecgY = h * 0.78;
+        ctx.strokeStyle = 'rgba(225, 29, 72, 0.86)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let x = 20; x < w - 20; x += 3) {
+          const ph = ((x * 0.045) - elapsed * 3.4) % (Math.PI * 2);
+          const norm = ph < 0 ? ph + Math.PI * 2 : ph;
+          let spike = 0;
+          if (norm > 2.7 && norm < 3.0) spike = -21 * Math.sin(((norm - 2.7) / 0.3) * Math.PI);
+          else if (norm >= 3.0 && norm < 3.2) spike = 11.5 * Math.sin(((norm - 3.0) / 0.2) * Math.PI);
+          const y = ecgY + spike;
+          if (x === 20) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+    });
+
+    // 08: Salt Traces in the Palm Lines
+    registerScene('canvas8', (m) => {
+      let pulse = 0;
+
+      m.canvas.addEventListener('pointerdown', () => {
+        pulse = 1;
+        SoundFX.drop();
+      });
+
+      m.update = (dt) => {
+        pulse = Math.max(0, pulse - dt * 1.4);
+      };
+
+      m.draw = () => {
+        const { ctx, w, h } = m;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.53;
+
+        ctx.strokeStyle = `rgba(148, 163, 184, ${0.36 + pulse * 0.35})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - 72, cy - 26);
+        ctx.quadraticCurveTo(cx - 10, cy - 6, cx + 66, cy + 30);
+        ctx.moveTo(cx - 62, cy + 24);
+        ctx.quadraticCurveTo(cx + 5, cy - 11, cx + 72, cy - 22);
+        ctx.moveTo(cx - 14, cy - 46);
+        ctx.quadraticCurveTo(cx - 4, cy + 4, cx + 10, cy + 48);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(186, 230, 253, ${0.62 + pulse * 0.32})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(cx - 4, cy - 2, 12.5, 8.5, 0.2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let i = 0; i < 36; i++) {
+          const ang = i * 1.9;
+          const dist = 15 + (i % 9) * 8;
+          const sx = cx + Math.cos(ang) * dist * 1.38;
+          const sy = cy + Math.sin(ang) * dist * 0.72;
+          ctx.fillStyle = `rgba(241, 245, 249, ${0.45 + pulse * 0.4})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.25, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+    });
+
+    /**
+     * =====================================================================
+     * 4. Standalone 100dvh Handheld Mirror Screen ("غريب" / "يشبهني")
+     * ===================================================================== */
+    const narrativeView = document.getElementById('narrativeView');
+    const mirrorView = document.getElementById('mirrorView');
+    const btnStrange = document.getElementById('btnStrange');
+    const btnResembles = document.getElementById('btnResembles');
+    const btnBackToText = document.getElementById('btnBackToText');
+    const btnRemist = document.getElementById('btnRemist');
+    const mirrorHint = document.getElementById('mirrorHint');
+    const mirrorCanvas = document.getElementById('mirrorCanvas');
+    const mirrorCtx = mirrorCanvas.getContext('2d');
+
+    const mistCanvas = document.createElement('canvas');
+    const mistCtx = mistCanvas.getContext('2d');
+
+    const mirrorState = {
+      active: false,
+      mode: null,
+      w: 240,
+      h: 280,
+      glintX: 0.35,
+      glintY: 0.28,
+      targetX: 0.35,
+      targetY: 0.28,
+      wiping: false,
+      tearY: 0,
+      lidClosure: 0.14,
+      lidDir: 0,
+      lidTimer: 0,
+      lastSoundAt: 0
+    };
+
+    function seedMistLayer() {
+      const { w, h } = mirrorState;
+      if (w <= 0 || h <= 0) return;
+      mistCtx.save();
+      mistCtx.globalCompositeOperation = 'source-over';
+      mistCtx.clearRect(0, 0, w, h);
+
+      const mistGrad = mistCtx.createRadialGradient(w * 0.5, h * 0.45, 6, w * 0.5, h * 0.5, Math.max(w, h) * 0.68);
+      mistGrad.addColorStop(0, 'rgba(13, 18, 28, 0.99)');
+      mistGrad.addColorStop(0.55, 'rgba(20, 27, 40, 0.98)');
+      mistGrad.addColorStop(1, 'rgba(10, 14, 22, 0.99)');
+      mistCtx.fillStyle = mistGrad;
+      mistCtx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 65; i++) {
+        const rx = ((i * 53) % 90 + 5) * 0.01 * w;
+        const ry = ((i * 79) % 90 + 5) * 0.01 * h;
+        const rr = 1.2 + (i % 3) * 0.9;
+        mistCtx.fillStyle = 'rgba(203, 213, 225, 0.14)';
+        mistCtx.beginPath();
+        mistCtx.arc(rx, ry, rr, 0, Math.PI * 2);
+        mistCtx.fill();
+      }
+      mistCtx.restore();
+    }
+
+    function wipeMistAt(x, y) {
+      if (mirrorState.mode !== 'resembles') return;
+      mistCtx.save();
+      mistCtx.globalCompositeOperation = 'destination-out';
+      const eraseGrad = mistCtx.createRadialGradient(x, y, 5, x, y, 28);
+      eraseGrad.addColorStop(0, 'rgba(0, 0, 0, 0.95)');
+      eraseGrad.addColorStop(0.65, 'rgba(0, 0, 0, 0.55)');
+      eraseGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      mistCtx.fillStyle = eraseGrad;
+      mistCtx.beginPath();
+      mistCtx.arc(x, y, 28, 0, Math.PI * 2);
+      mistCtx.fill();
+      mistCtx.restore();
+
+      const now = performance.now();
+      if (now - mirrorState.lastSoundAt > 95) {
+        mirrorState.lastSoundAt = now;
+        SoundFX.wipe();
+      }
+    }
+
+    function fitMirrorCanvas() {
+      const box = mirrorCanvas.parentElement;
+      if (!box) return;
+      const rect = box.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      mirrorState.w = rect.width;
+      mirrorState.h = rect.height;
+
+      mirrorCanvas.width = Math.floor(rect.width * dpr);
+      mirrorCanvas.height = Math.floor(rect.height * dpr);
+      mirrorCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      mistCanvas.width = Math.floor(rect.width * dpr);
+      mistCanvas.height = Math.floor(rect.height * dpr);
+      mistCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (mirrorState.mode === 'resembles') {
+        seedMistLayer();
+      } else {
+        mistCtx.clearRect(0, 0, mirrorState.w, mirrorState.h);
+      }
+    }
+
+    function handleGlassPointer(e) {
+      const rect = mirrorCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      mirrorState.targetX = Math.max(0.05, Math.min(0.95, x / rect.width));
+      mirrorState.targetY = Math.max(0.05, Math.min(0.95, y / rect.height));
+      if (mirrorState.wiping && mirrorState.mode === 'resembles') {
+        wipeMistAt(x, y);
+      }
+    }
+
+    mirrorCanvas.addEventListener('pointerdown', (e) => {
+      SoundFX.unlock();
+      mirrorState.wiping = true;
+      handleGlassPointer(e);
+      if (mirrorState.mode === 'resembles') {
+        mirrorState.lidDir = 1;
+      } else {
+        SoundFX.openMirror();
+      }
+    });
+
+    mirrorCanvas.addEventListener('pointermove', handleGlassPointer);
+    window.addEventListener('pointerup', () => { mirrorState.wiping = false; });
+    window.addEventListener('pointercancel', () => { mirrorState.wiping = false; });
+
+    function drawMirrorView(dt) {
+      if (!mirrorState.active) return;
+      const { w, h } = mirrorState;
+      const ctx = mirrorCtx;
+
+      mirrorState.glintX += (mirrorState.targetX - mirrorState.glintX) * Math.min(1, dt * 8);
+      mirrorState.glintY += (mirrorState.targetY - mirrorState.glintY) * Math.min(1, dt * 8);
+
+      ctx.clearRect(0, 0, w, h);
+
+      const glassGrad = ctx.createRadialGradient(
+        w * mirrorState.glintX,
+        h * mirrorState.glintY,
+        8,
+        w * 0.5,
+        h * 0.5,
+        Math.max(w, h) * 0.85
+      );
+      glassGrad.addColorStop(0, mirrorState.mode === 'strange' ? '#0f141e' : '#090d14');
+      glassGrad.addColorStop(0.58, '#030406');
+      glassGrad.addColorStop(1, '#010102');
+      ctx.fillStyle = glassGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      if (mirrorState.mode === 'resembles') {
+        mirrorState.lidTimer += dt;
+        if (mirrorState.lidDir === 1) {
+          mirrorState.lidClosure += dt * 4.5;
+          if (mirrorState.lidClosure >= 0.92) { mirrorState.lidClosure = 0.92; mirrorState.lidDir = -1; }
+        } else if (mirrorState.lidDir === -1) {
+          mirrorState.lidClosure -= dt * 3.2;
+          if (mirrorState.lidClosure <= 0.14) { mirrorState.lidClosure = 0.14; mirrorState.lidDir = 0; }
+        } else if (mirrorState.lidTimer > 3.5) {
+          mirrorState.lidTimer = 0;
+          mirrorState.lidDir = 1;
+        }
+
+        mirrorState.tearY += dt * 28;
+        if (mirrorState.tearY > h * 0.44) {
+          mirrorState.tearY = 0;
+        }
+
+        const cx = w * 0.5 + (mirrorState.glintX - 0.5) * 10;
+        const cy = h * 0.43 + (mirrorState.glintY - 0.5) * 10;
+        const rx = Math.min(68, w * 0.31);
+        const ry = 21;
+
+        renderOcularAnatomy(ctx, cx, cy, rx, ry, mirrorState.lidClosure, {
+          sheen: 0.65,
+          vessels: 0.92,
+          clumpedLashes: true,
+          tearRim: 1,
+          flush: 0.9
+        });
+
+        const sx = cx - rx * 0.42;
+        const sy = cy + 14;
+        const len = h * 0.44;
+        const tGrad = ctx.createLinearGradient(sx, sy, sx - 12, sy + len);
+        tGrad.addColorStop(0, 'rgba(186, 230, 253, 0.82)');
+        tGrad.addColorStop(1, 'rgba(125, 211, 252, 0)');
+        ctx.strokeStyle = tGrad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx - 12, sy + len);
+        ctx.stroke();
+
+        const ratio = mirrorState.tearY / len;
+        ctx.fillStyle = `rgba(186, 230, 253, ${0.94 * (1 - ratio * 0.5)})`;
+        ctx.beginPath();
+        ctx.ellipse(sx - 12 * ratio, sy + mirrorState.tearY, 2.5, 4.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let i = 0; i < 22; i++) {
+          const a = i * 2.3;
+          const r = 14 + (i % 6) * 6.5;
+          ctx.fillStyle = 'rgba(241, 245, 249, 0.3)';
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(a) * r, cy + 20 + Math.abs(Math.sin(a)) * r * 0.8, 1.05, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.drawImage(mistCanvas, 0, 0, w, h);
+      }
+
+      const shiftX = (mirrorState.glintX - 0.5) * w * 0.4;
+      const shiftY = (mirrorState.glintY - 0.5) * h * 0.35;
+      const sheenAlpha = mirrorState.mode === 'strange' ? 0.14 : 0.08;
+      const sheen = ctx.createLinearGradient(shiftX, shiftY, w + shiftX, h + shiftY);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      sheen.addColorStop(0.26, `rgba(241, 245, 249, ${sheenAlpha})`);
+      sheen.addColorStop(0.32, `rgba(255, 255, 255, ${sheenAlpha * 1.5})`);
+      sheen.addColorStop(0.4, 'rgba(255, 255, 255, 0)');
+      sheen.addColorStop(0.65, `rgba(186, 230, 253, ${sheenAlpha * 0.7})`);
+      sheen.addColorStop(0.75, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function openMirrorScreen(mode) {
+      SoundFX.unlock();
+      mirrorState.active = true;
+      mirrorState.mode = mode;
+      mirrorState.glintX = 0.35;
+      mirrorState.glintY = 0.28;
+      mirrorState.targetX = 0.35;
+      mirrorState.targetY = 0.28;
+      mirrorState.tearY = 0;
+      mirrorState.lidClosure = 0.14;
+
+      if (mode === 'strange') {
+        btnRemist.classList.add('is-hidden');
+        mirrorHint.textContent = 'مرآة خالية — انعكاس سطح الزجاج';
+        SoundFX.openMirror();
+      } else {
+        btnRemist.classList.remove('is-hidden');
+        mirrorHint.textContent = 'امسح زجاج المرآة بإصبعك لإزالة البخار';
+        SoundFX.wipe();
+      }
+
+      narrativeView.classList.add('is-hidden');
+      mirrorView.classList.add('is-visible');
+      mirrorView.setAttribute('aria-hidden', 'false');
+
+      requestAnimationFrame(() => {
+        fitMirrorCanvas();
+        drawMirrorView(0.016);
+      });
+    }
+
+    function closeMirrorScreen() {
+      SoundFX.unlock();
+      mirrorState.active = false;
+      mirrorView.classList.remove('is-visible');
+      mirrorView.setAttribute('aria-hidden', 'true');
+      narrativeView.classList.remove('is-hidden');
+
+      const closingCard = document.getElementById('closingPrompt');
+      if (closingCard) {
+        closingCard.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+    }
+
+    btnStrange.addEventListener('click', () => openMirrorScreen('strange'));
+    btnResembles.addEventListener('click', () => openMirrorScreen('resembles'));
+    btnBackToText.addEventListener('click', closeMirrorScreen);
+    btnRemist.addEventListener('click', () => {
+      if (mirrorState.mode === 'resembles') {
+        seedMistLayer();
+        SoundFX.wipe();
+        mirrorHint.textContent = 'تم تكثيف البخار — امسح الزجاج بإصبعك';
+      }
+    });
+
+    /**
+     * =====================================================================
+     * 5. Progress Bar, IntersectionObserver Throttling & RAF Loop
+     * ===================================================================== */
+    const readingProgress = document.getElementById('readingProgress');
+
+    function updateProgress() {
+      if (mirrorState.active) return;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = total > 0 ? Math.max(0, Math.min(100, (window.scrollY / total) * 100)) : 0;
+      readingProgress.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const cvs = entry.target.querySelector('canvas');
+        if (!cvs) return;
+        const found = sceneModules.find((sc) => sc.canvas === cvs);
+        if (found) found.visible = entry.isIntersecting;
+      });
+    }, { rootMargin: '120px 0px 120px 0px', threshold: 0.01 });
+
+    document.querySelectorAll('.inline-visual').forEach((box) => observer.observe(box));
+
+    let lastTick = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTick) / 1000);
+      lastTick = now;
+
+      if (!mirrorState.active) {
+        sceneModules.forEach((sc) => {
+          if (sc.visible) {
+            sc.update(dt);
+            sc.draw();
+          }
+        });
+      } else {
+        drawMirrorView(dt);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function onViewportChange() {
+      if (!mirrorState.active) {
+        sceneModules.forEach((sc) => sc.resize());
+        updateProgress();
+      } else {
+        fitMirrorCanvas();
+      }
+    }
+
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('load', () => {
+      sceneModules.forEach((sc) => {
+        sc.resize();
+        sc.update(0.016);
+        sc.draw();
+      });
+      updateProgress();
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
+```
